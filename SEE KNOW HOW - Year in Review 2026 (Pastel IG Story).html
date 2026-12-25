@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SEE KNOW HOW — Year in Review 2026</title>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background:
+                radial-gradient(circle at 15% 20%, #fde6d8 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, #fce7f3 0%, transparent 45%),
+                radial-gradient(circle at 20% 85%, #e0f2fe 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, #ede9fe 0%, transparent 45%),
+                #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #1e293b;
+            user-select: none;
+        }
+
+        /* 9:16 Mobile Card Frame */
+        .story-frame {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 430px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 10% 8%, #fff3d6 0%, transparent 45%),
+                radial-gradient(circle at 92% 18%, #ffe4ec 0%, transparent 48%),
+                radial-gradient(circle at 12% 88%, #d8f8f0 0%, transparent 48%),
+                radial-gradient(circle at 88% 85%, #e8e6ff 0%, transparent 48%),
+                #fffdf9;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 500px) {
+            .story-frame {
+                height: min(92vh, 840px);
+                border-radius: 36px;
+                border: 4px solid #ffffff;
+                box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        /* Slide Container */
+        .slides-viewport {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            padding: 8px 18px 92px 18px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .slide::-webkit-scrollbar { display: none; }
+        .slide.active {
+            display: flex;
+        }
+        .slide.active.enter-right {
+            animation: slideInRight 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .slide.active.enter-left {
+            animation: slideInLeft 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(36px) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-36px) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        /* Floating Pastel Background Particles */
+        .bg-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            opacity: 0.55;
+            animation: floatTwinkle var(--dur, 7s) ease-in-out infinite;
+            animation-delay: var(--del, 0s);
+        }
+        @keyframes floatTwinkle {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.35; }
+            50% { transform: translateY(-18px) rotate(16deg) scale(1.18); opacity: 0.75; }
+        }
+
+        /* Staggered Card & List Entrances */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(16px) scale(0.95);
+        }
+        .slide.active .stagger-item {
+            animation: popSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation-delay: var(--stagger, 0ms);
+        }
+        @keyframes popSlideUp {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Podium Bounce & Crown Wiggle */
+        .podium-2, .podium-3, .podium-1 {
+            opacity: 0;
+            transform: translateY(34px) scale(0.92);
+        }
+        .slide.active .podium-2 {
+            animation: podiumRise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s forwards;
+        }
+        .slide.active .podium-3 {
+            animation: podiumRise 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.24s forwards;
+        }
+        .slide.active .podium-1 {
+            animation: podiumRise 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.36s forwards;
+        }
+        @keyframes podiumRise {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .crown-wiggle {
+            display: inline-block;
+            animation: crownBounceWiggle 2.2s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        @keyframes crownBounceWiggle {
+            0%, 100% { transform: translateY(0) rotate(-6deg); }
+            50% { transform: translateY(-4px) rotate(6deg); }
+        }
+
+        /* Animated Progress & Comparison Bars with Shimmer */
+        .anim-bar {
+            position: relative;
+            overflow: hidden;
+            width: 0% !important;
+            transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: 120ms;
+        }
+        .slide.active .anim-bar.bar-ready {
+            width: var(--target-w, 100%) !important;
+        }
+        .anim-bar::after, .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 70%; height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.48) 50%, transparent 100%);
+            transform: skewX(-20deg);
+            animation: shimmerSweep 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes shimmerSweep {
+            0% { left: -120%; }
+            55%, 100% { left: 150%; }
+        }
+
+        /* Interactive 12-Month Bars */
+        .chart-bar-fill {
+            transform-origin: bottom center;
+            transform: scaleY(0);
+            transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .slide.active .chart-bar-fill.bar-ready {
+            transform: scaleY(1);
+            transition-delay: var(--bar-delay, 0ms);
+        }
+        .jelly-tap {
+            animation: jellyBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes jellyBounce {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.22, 0.82); }
+            60% { transform: scale(0.92, 1.12); }
+            100% { transform: scale(1, 1); }
+        }
+
+        /* Cute Icon Micro-animations */
+        .hero-bob {
+            animation: heroBob 3.2s ease-in-out infinite;
+        }
+        @keyframes heroBob {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        .ray-spin {
+            animation: raySpin 14s linear infinite;
+        }
+        @keyframes raySpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .squash-btn:active {
+            transform: scale(0.88, 1.08) !important;
+        }
+        .floating-burst {
+            position: absolute;
+            pointer-events: none;
+            z-index: 70;
+            animation: burstFloat 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes burstFloat {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(1.25) rotate(var(--br)); }
+        }
+
+        /* Detail Card Pop */
+        .card-pulse {
+            animation: cardPulse 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes cardPulse {
+            0% { transform: scale(0.97); }
+            60% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            padding: 8px 18px 92px 18px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .slide::-webkit-scrollbar { display: none; }
+        .slide.active {
+            display: flex;
+            animation: slideFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Gradients & Typography */
+        .grad-coral-yellow { background: linear-gradient(90deg, #ff6b81 0%, #ffa94d 55%, #ffd43b 100%); }
+        .grad-title {
+            background: linear-gradient(90deg, #ff6b81 0%, #f59e0b 52%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grad-thanks {
+            background: linear-gradient(90deg, #ff6b81 0%, #f59e0b 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-white {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px -8px rgba(148, 163, 184, 0.25);
+        }
+
+        /* Equalizer Dots inside Music Button */
+        .eq-dot {
+            display: inline-block;
+            width: 3px;
+            height: 6px;
+            background: #ffffff;
+            border-radius: 99px;
+            animation: eqPulse 0.7s ease-in-out infinite alternate;
+        }
+        .eq-dot:nth-child(2) { animation-delay: 0.2s; }
+        .eq-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes eqPulse { from { height: 4px; } to { height: 11px; } }
+        .music-off .eq-dot { animation-play-state: paused; height: 5px; }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body>
+    <div class="story-frame" id="storyFrame">
+        <!-- Floating Pastel Background Particles -->
+        <div class="bg-particles" id="bgParticles"></div>
+
+        <!-- Confetti Canvas Overlay -->
+        <canvas id="confettiCanvas"></canvas>
+
+        <!-- TOP AREA: 11 Progress Segments + Header Row -->
+        <header class="px-4 pt-3 pb-2 shrink-0 relative z-20">
+            <div class="flex gap-1 mb-2.5" id="progressBar"></div>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #ff6b81 0%, #c084fc 50%, #fbbf24 100%);">
+                        <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <span class="font-bold text-xs tracking-wide text-slate-800">SEE KNOW HOW • 2569</span>
+                </div>
+                <div id="slideBadge" class="px-3 py-1 rounded-full bg-white/90 text-[11px] font-bold text-rose-500 shadow-sm border border-rose-100">
+                    1 / 11
+                </div>
+            </div>
+        </header>
+
+        <!-- SLIDES VIEWPORT -->
+        <main class="slides-viewport">
+
+            <!-- SLIDE 1/11: COVER -->
+            <section class="slide active enter-right items-center text-center justify-center">
+                <div class="stagger-item px-4 py-1 rounded-full bg-white/90 border border-amber-200 text-amber-600 font-bold text-[11px] shadow-sm mb-5" style="--stagger:40ms">
+                    YEAR IN REVIEW • ม.ค. — ธ.ค. 2569
+                </div>
+
+                <!-- Cute Trophy SVG with Bob & Spinning Sparkle Rays -->
+                <div class="stagger-item relative w-28 h-28 rounded-full bg-amber-100/80 flex items-center justify-center mb-5 shadow-inner hero-bob" style="--stagger:110ms">
+                    <svg class="absolute inset-0 w-full h-full ray-spin opacity-45" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="46" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 8"/>
+                    </svg>
+                    <span class="absolute top-3 left-2 w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                    <span class="absolute top-2 right-4 w-2 h-2 rounded-full bg-purple-400"></span>
+                    <span class="absolute bottom-5 right-1 w-2.5 h-2.5 rounded bg-rose-400 rotate-12"></span>
+                    <svg class="w-20 h-20 relative z-10" viewBox="0 0 80 80" fill="none">
+                        <path d="M22 20H58V34C58 43.9411 49.9411 52 40 52C30.0589 52 22 43.9411 22 34V20Z" fill="#fbbf24"/>
+                        <path d="M22 24H15C15 34 20 38 24 38" stroke="#fcd34d" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M58 24H65C65 34 60 38 56 38" stroke="#fcd34d" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M40 27L42.8 32.7L49 33.6L44.5 38L45.6 44.2L40 41.2L34.4 44.2L35.5 38L31 33.6L37.2 32.7L40 27Z" fill="white"/>
+                        <rect x="35" y="51" width="10" height="10" fill="#f59e0b"/>
+                        <rect x="26" y="60" width="28" height="6" rx="3" fill="#ff6b81"/>
+                        <rect x="22" y="65" width="36" height="6" rx="3" fill="#2dd4bf"/>
+                    </svg>
+                </div>
+
+                <h1 class="stagger-item text-3xl font-extrabold grad-title tracking-tight leading-tight" style="--stagger:170ms">
+                    SEE KNOW HOW 2026
+                </h1>
+                <p class="stagger-item font-bold text-slate-800 text-base mt-1" style="--stagger:220ms">สรุปยอดเงิน & ความสำเร็จ ปี 2569</p>
+                <p class="stagger-item text-xs text-slate-500 mt-2 max-w-[300px] leading-relaxed" style="--stagger:260ms">
+                    ขอบคุณทุกความทุ่มเทตลอดทั้งปี<br>ทุกตัวเลขคือความภาคภูมิใจของทีมเราทุกคน!
+                </p>
+
+                <!-- 2x2 Stat Cards -->
+                <div class="grid grid-cols-2 gap-3 w-full mt-6 mb-5">
+                    <div class="stagger-item card-white p-3.5 text-center" style="--stagger:300ms">
+                        <div class="text-base font-extrabold text-rose-500"><span class="count-up" data-target="509.56" data-decimals="2">509.56</span> ล้านบาท</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">ยอดรวมก่อน VAT</div>
+                    </div>
+                    <div class="stagger-item card-white p-3.5 text-center" style="--stagger:360ms">
+                        <div class="text-base font-extrabold text-teal-500"><span class="count-up" data-target="29" data-decimals="0">29</span>+ หลักสูตร</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">ครอบคลุมทุกทักษะ</div>
+                    </div>
+                    <div class="stagger-item card-white p-3.5 text-center" style="--stagger:420ms">
+                        <div class="text-base font-extrabold text-amber-500"><span class="count-up" data-target="36271" data-decimals="0">36,271</span> คน</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">ลงทะเบียนทั้งหมด</div>
+                    </div>
+                    <div class="stagger-item card-white p-3.5 text-center" style="--stagger:480ms">
+                        <div class="text-base font-extrabold text-purple-500"><span class="count-up" data-target="72" data-decimals="0">72</span> วิทยากร</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">ร่วมสร้างความสำเร็จ</div>
+                    </div>
+                </div>
+
+                <button onclick="goToSlide(1)" class="stagger-item btn-shimmer squash-btn w-full py-3.5 rounded-full grad-coral-yellow text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2" style="--stagger:540ms">
+                    <span>เริ่มดูสรุปปี 2569</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+            </section>
+
+            <!-- SLIDE 2/11: SUMMARY OVERVIEW -->
+            <section class="slide justify-center">
+                <div class="stagger-item text-center mb-4" style="--stagger:40ms">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100/80 text-rose-500 font-bold text-[11px] mb-2">
+                        SUMMARY • ภาพรวมความสำเร็จ
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-slate-800">ตัวเลขแห่งความภาคภูมิใจ</h2>
+                    <p class="text-xs text-slate-500 mt-1">สรุปภาพรวมรายได้และเป้าหมายจากแท็บ คำนวนยอด (ม.ค. – ธ.ค. 2569)</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="stagger-item card-white p-4 border-l-4 border-l-rose-400" style="--stagger:120ms">
+                        <div class="text-xs text-slate-500 font-medium">ยอดขายจริงรวม (Actual)</div>
+                        <div class="text-2xl font-extrabold text-rose-500 mt-0.5"><span class="count-up" data-target="543343090" data-decimals="0">543,343,090</span> บาท</div>
+                        <div class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-bold">
+                            <span class="count-up" data-target="118.0" data-decimals="1">118.0</span>% ของเป้า 460,361,500 บาท
+                        </div>
+                    </div>
+
+                    <div class="stagger-item card-white p-4 border-l-4 border-l-teal-400" style="--stagger:210ms">
+                        <div class="text-xs text-slate-500 font-medium">กำไรสุทธิรวม (Net Profit)</div>
+                        <div class="text-2xl font-extrabold text-teal-600 mt-0.5"><span class="count-up" data-target="191343310" data-decimals="0">191,343,310</span> บาท</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">เติบโตแข็งแกร่งจากทุกหน่วยธุรกิจ</div>
+                    </div>
+
+                    <div class="stagger-item card-white p-4 border-l-4 border-l-amber-400" style="--stagger:300ms">
+                        <div class="text-xs text-slate-500 font-medium">รายจ่ายรวม (Total Cost)</div>
+                        <div class="text-2xl font-extrabold text-amber-500 mt-0.5"><span class="count-up" data-target="3172370" data-decimals="0">3,172,370</span> บาท</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">จากสรุปแท็บคำนวนยอด</div>
+                    </div>
+
+                    <div class="stagger-item card-white p-4 border-l-4 border-l-purple-400" style="--stagger:390ms">
+                        <div class="text-xs text-slate-500 font-medium">ภาษีประมาณการ (Tax)</div>
+                        <div class="text-2xl font-extrabold text-purple-600 mt-0.5"><span class="count-up" data-target="195710960" data-decimals="0">195,710,960</span> บาท</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">คำนวณตามสัดส่วนรายได้ทั้งปี</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3/11: COM7 vs DB7 vs TFF -->
+            <section class="slide">
+                <div class="stagger-item text-center mb-3 pt-1" style="--stagger:40ms">
+                    <h2 class="text-xl font-extrabold text-slate-800">COM7 vs DB7 vs TFF</h2>
+                    <p class="text-[11px] text-slate-500 mt-0.5">สรุปรายได้ รายจ่าย กำไรสุทธิ และผู้ลงทะเบียน</p>
+                </div>
+
+                <!-- Stacked Horizontal Bar Card -->
+                <div class="stagger-item card-white p-3 mb-2.5 shrink-0" style="--stagger:110ms">
+                    <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
+                        <div class="anim-bar h-full rounded-l-full" style="--target-w:93.5%; background: linear-gradient(90deg, #ff6b81 0%, #fbbf24 100%);"></div>
+                        <div class="anim-bar h-full bg-teal-400" style="--target-w:6.3%;"></div>
+                        <div class="anim-bar h-full bg-purple-400 rounded-r-full" style="--target-w:0.8%; min-width:6px;"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] font-bold mt-2">
+                        <span class="text-rose-500">COM7 <span class="count-up" data-target="93.5" data-decimals="1">93.5</span>%</span>
+                        <span class="text-teal-600">DB7 <span class="count-up" data-target="6.3" data-decimals="1">6.3</span>%</span>
+                        <span class="text-purple-600">TFF <span class="count-up" data-target="0.2" data-decimals="1">0.2</span>%</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <!-- COM7 -->
+                    <div class="stagger-item card-white p-3 border-2 border-rose-300" style="--stagger:180ms">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-extrabold text-sm text-slate-800">COM7</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-500 text-[10px] font-bold"><span class="count-up" data-target="93.5" data-decimals="1">93.5</span>%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-2">
+                            <div class="anim-bar h-full rounded-full" style="--target-w:93.5%; background: linear-gradient(90deg, #ff6b81 0%, #fbbf24 100%);"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-y-1 text-[10.5px]">
+                            <div class="text-slate-500">รายได้: <strong class="text-slate-800"><span class="count-up" data-target="476603290" data-decimals="0">476,603,290</span> ฿</strong></div>
+                            <div class="text-slate-500">ลงทะเบียน: <strong class="text-slate-800"><span class="count-up" data-target="33593" data-decimals="0">33,593</span> คน</strong></div>
+                            <div class="text-slate-500">รายจ่าย: <strong class="text-rose-500"><span class="count-up" data-target="12452853.75" data-decimals="2">12,452,853.75</span> ฿</strong></div>
+                            <div class="text-slate-500">สุทธิ: <strong class="text-teal-600"><span class="count-up" data-target="185660174.5" data-decimals="2">185,660,174.50</span> ฿</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- DB7 -->
+                    <div class="stagger-item card-white p-3 border-2 border-teal-300" style="--stagger:270ms">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-extrabold text-sm text-slate-800">DB7</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-600 text-[10px] font-bold"><span class="count-up" data-target="6.3" data-decimals="1">6.3</span>%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-2">
+                            <div class="anim-bar h-full bg-teal-400 rounded-full" style="--target-w:14%;"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-y-1 text-[10.5px]">
+                            <div class="text-slate-500">รายได้: <strong class="text-slate-800"><span class="count-up" data-target="32174500" data-decimals="0">32,174,500</span> ฿</strong></div>
+                            <div class="text-slate-500">ลงทะเบียน: <strong class="text-slate-800"><span class="count-up" data-target="2545" data-decimals="0">2,545</span> คน</strong></div>
+                            <div class="text-slate-500">รายจ่าย: <strong class="text-rose-500"><span class="count-up" data-target="1099650" data-decimals="0">1,099,650</span> ฿</strong></div>
+                            <div class="text-slate-500">สุทธิ: <strong class="text-teal-600"><span class="count-up" data-target="12429940" data-decimals="0">12,429,940</span> ฿</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- TFF -->
+                    <div class="stagger-item card-white p-3 border-2 border-purple-300" style="--stagger:360ms">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-extrabold text-sm text-slate-800">TFF</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[10px] font-bold"><span class="count-up" data-target="0.2" data-decimals="1">0.2</span>%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-2">
+                            <div class="anim-bar h-full bg-purple-400 rounded-full" style="--target-w:5%;"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-y-1 text-[10.5px]">
+                            <div class="text-slate-500">รายได้: <strong class="text-slate-800"><span class="count-up" data-target="784700" data-decimals="0">784,700</span> ฿</strong></div>
+                            <div class="text-slate-500">ลงทะเบียน: <strong class="text-slate-800"><span class="count-up" data-target="133" data-decimals="0">133</span> คน</strong></div>
+                            <div class="text-slate-500">รายจ่าย: <strong class="text-rose-500">0 ฿</strong></div>
+                            <div class="text-slate-500">สุทธิ: <strong class="text-teal-600"><span class="count-up" data-target="313880" data-decimals="0">313,880</span> ฿</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4/11: 12-MONTH REVENUE CHART -->
+            <section class="slide justify-center">
+                <div class="text-center mb-3">
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-100/80 text-rose-500 font-bold text-[11px] mb-1.5">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h2v8H3zm6-4h2v12H9zm6-6h2v18h-2zm6 10h2v8h-2z"/></svg>
+                        ยอดเงินรายเดือน (ล้านบาท)
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-slate-800">กราฟรายได้ 12 เดือน</h2>
+                    <div class="mt-2 inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-rose-400 text-white font-bold text-xs shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        สิงหาคม พีคสุด! 70.08M
+                    </div>
+                    <div class="flex justify-center gap-2 mt-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-white text-[10px] font-bold text-slate-600 shadow-sm">#2 พ.ย. 65.55M</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-white text-[10px] font-bold text-slate-600 shadow-sm">#3 ต.ค. 59.65M</span>
+                    </div>
+                </div>
+
+                <!-- 12 Interactive Vertical Bars -->
+                <div class="card-white p-3.5 mb-3">
+                    <div id="barsContainer" class="flex items-end justify-between gap-1 h-44 pt-5"></div>
+                </div>
+
+                <!-- Detail Card -->
+                <div id="monthDetailCard" class="rounded-2xl p-3.5 border border-rose-200/80 shadow-sm" style="background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="mdTitle" class="font-extrabold text-sm text-rose-500">ส.ค. 2569 (เดือนพีคสุด!)</span>
+                        <span class="text-[10px] text-slate-400">แตะแท่งกราฟเพื่อดู</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-white/90 rounded-xl p-2 text-center">
+                            <div class="text-[10px] text-slate-400">รายได้</div>
+                            <div id="mdActual" class="font-extrabold text-xs text-slate-800"><span class="count-up" data-target="70.08" data-decimals="2">70.08</span>M</div>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-2 text-center">
+                            <div class="text-[10px] text-slate-400">เป้าหมาย</div>
+                            <div id="mdExpect" class="font-extrabold text-xs text-amber-500"><span class="count-up" data-target="30.44" data-decimals="2">30.44</span>M</div>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-2 text-center">
+                            <div class="text-[10px] text-slate-400">% เทียบเป้า</div>
+                            <div id="mdPct" class="font-extrabold text-xs text-teal-600"><span class="count-up" data-target="230.2" data-decimals="1">230.2</span>%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5/11: ALL COURSES REVENUE -->
+            <section class="slide">
+                <div class="text-center mb-3 shrink-0">
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100/80 text-amber-600 font-bold text-[11px] mb-1">
+                        ★ ALL COURSES • REVENUE
+                    </span>
+                    <h2 class="text-xl font-extrabold text-slate-800">วิชาที่ทำรายได้สูงสุด</h2>
+                    <p class="text-[11px] text-slate-500">เลื่อนขึ้น-ลงเพื่อดูครบทุกอันดับ</p>
+                </div>
+                <div id="courseRevenueList" class="space-y-2 pb-2"></div>
+            </section>
+
+            <!-- SLIDE 6/11: TOP 10 COST -->
+            <section class="slide">
+                <div class="text-center mb-3 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-rose-100/80 text-rose-500 font-bold text-[11px] mb-1">
+                        $ TOP 10 • TOTAL COST
+                    </span>
+                    <h2 class="text-xl font-extrabold text-slate-800">Top 10 หลักสูตรรายจ่ายสูงสุด</h2>
+                    <p class="text-[11px] text-slate-500">หลักสูตรที่ทีมทุ่มงบประมาณดูแลอย่างเต็มที่</p>
+                </div>
+                <div id="topCostList" class="space-y-2 pb-2"></div>
+            </section>
+
+            <!-- SLIDE 7/11: TOP 10 REGISTRATIONS -->
+            <section class="slide">
+                <div class="text-center mb-3 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-100/80 text-teal-600 font-bold text-[11px] mb-1">
+                        TOP 10 • REGISTRATIONS
+                    </span>
+                    <h2 class="text-xl font-extrabold text-slate-800">Top 10 หลักสูตรคนเข้าเรียนเยอะสุด</h2>
+                    <p class="text-[11px] text-slate-500">จำนวนผู้ลงทะเบียนและอัตราการสอบผ่าน</p>
+                </div>
+                <div id="topRegList" class="space-y-2 pb-2"></div>
+            </section>
+
+            <!-- SLIDE 8/11: TOP 20 TRAINERS BATCH COUNT -->
+            <section class="slide">
+                <div class="text-center mb-2.5 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100/80 text-amber-600 font-bold text-[11px] mb-1">
+                        ★ TOP 20 • BATCH COUNT
+                    </span>
+                    <h2 class="text-lg font-extrabold text-slate-800">Trainer ที่มีรุ่นอบรมมากสุด 20 อันดับ</h2>
+                    <p class="text-[11px] text-slate-500">จำนวนครั้ง/รุ่นที่ขึ้นสอนตลอดปี 2569</p>
+                </div>
+                <div id="trainerBatchPodium" class="grid grid-cols-3 gap-2 items-end mb-2.5 shrink-0"></div>
+                <div id="trainerBatchList" class="space-y-1.5 pb-2"></div>
+            </section>
+
+            <!-- SLIDE 9/11: TOP 20 TRAINERS IMPACT -->
+            <section class="slide">
+                <div class="text-center mb-2.5 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-purple-100/80 text-purple-600 font-bold text-[11px] mb-1">
+                        ★ TOP 20 • TRAINER IMPACT
+                    </span>
+                    <h2 class="text-lg font-extrabold text-slate-800">Trainer ดูแลหลักสูตรหลากหลายสุด</h2>
+                    <p class="text-[11px] text-slate-500">จำนวนกลุ่มหลักสูตรและหมวดวิชาที่ขึ้นสอน</p>
+                </div>
+                <div id="trainerImpactPodium" class="grid grid-cols-3 gap-2 items-end mb-2.5 shrink-0"></div>
+                <div id="trainerImpactList" class="space-y-1.5 pb-2"></div>
+            </section>
+
+            <!-- SLIDE 10/11: SUPERLATIVES AWARDS -->
+            <section class="slide justify-center">
+                <div class="text-center mb-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-teal-100/80 text-teal-600 font-bold text-[11px] mb-1.5">
+                        TOP AWARDS • SUPERLATIVES
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-slate-800">สุดยอดรางวัลแห่งปี 2569</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">มอบแด่ทีมงาน SEE KNOW HOW ทุกคน</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="card-white p-3.5 flex items-center gap-3 border-l-4 border-l-amber-400">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <div class="text-xs">
+                            <div class="font-bold text-amber-600">Peak Month • เดือนพีคที่สุด</div>
+                            <div class="text-slate-700 font-semibold mt-0.5">สิงหาคม 2569 — 70.08 ล้านบาท (230.2%)</div>
+                        </div>
+                    </div>
+
+                    <div class="card-white p-3.5 flex items-center gap-3 border-l-4 border-l-rose-400">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v1"/></svg>
+                        </div>
+                        <div class="text-xs">
+                            <div class="font-bold text-rose-500">Top Revenue Course • แชมป์ทำเงิน</div>
+                            <div class="text-slate-700 font-semibold mt-0.5">หลักสูตร AT — 128.72 ล้านบาท</div>
+                        </div>
+                    </div>
+
+                    <div class="card-white p-3.5 flex items-center gap-3 border-l-4 border-l-teal-400">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        </div>
+                        <div class="text-xs">
+                            <div class="font-bold text-teal-600">Top Growth vs Target • โตทะลุเป้า</div>
+                            <div class="text-slate-700 font-semibold mt-0.5">หลักสูตร TTT — 332.0% ของเป้าหมาย</div>
+                        </div>
+                    </div>
+
+                    <div class="card-white p-3.5 flex items-center gap-3 border-l-4 border-l-purple-400">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+                        </div>
+                        <div class="text-xs">
+                            <div class="font-bold text-purple-600">Heart of the Team • พลังใจของทีม</div>
+                            <div class="text-slate-700 font-semibold mt-0.5">วิทยากร 72 ท่าน และทีมแอดมินเบื้องหลังทุกคน</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 11/11: THANK YOU -->
+            <section class="slide items-center text-center justify-center">
+                <div class="stagger-item px-4 py-1 rounded-full bg-teal-100/80 text-teal-700 font-bold text-[11px] mb-5" style="--stagger:50ms">
+                    THANK YOU 2569 • WELCOME 2570
+                </div>
+
+                <!-- Cute Smiling Star SVG -->
+                <div class="stagger-item relative w-28 h-28 rounded-full bg-teal-50/90 border border-teal-100 flex items-center justify-center mb-5 shadow-inner hero-bob" style="--stagger:120ms">
+                    <svg class="absolute inset-0 w-full h-full ray-spin opacity-45" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="46" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 8"/>
+                    </svg>
+                    <svg class="w-20 h-20 relative z-10" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="starGrad" x1="0" y1="0" x2="80" y2="80">
+                                <stop offset="0%" stop-color="#ffd43b"/>
+                                <stop offset="100%" stop-color="#ff6b81"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M40 8L49.2 26.8L70 29.8L55 44.4L58.5 65L40 55.2L21.5 65L25 44.4L10 29.8L30.8 26.8L40 8Z" fill="url(#starGrad)"/>
+                        <circle cx="33" cy="39" r="3" fill="#1e293b"/>
+                        <circle cx="47" cy="39" r="3" fill="#1e293b"/>
+                        <path d="M32 46C35 50 45 50 48 46" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h2 class="stagger-item text-2xl font-extrabold grad-thanks leading-tight mb-3" style="--stagger:200ms">
+                    ขอบคุณทุกความพยายาม<br>ในปี 2569!
+                </h2>
+                <p class="stagger-item text-xs text-slate-600 leading-relaxed max-w-[300px] mb-6" style="--stagger:260ms">
+                    ขอขอบคุณทีม <strong>SEE KNOW HOW</strong> วิทยากรทุกท่าน และทีมแอดมินเบื้องหลังทุกคนที่ทุ่มเทด้วยใจ ก้าวสู่ปี <strong class="text-rose-500">2027 (ปี 2570)</strong> อย่างสดใสและเติบโตไปด้วยกัน!
+                </p>
+
+                <button onclick="megaCelebrate()" class="stagger-item btn-shimmer squash-btn w-full py-3.5 rounded-full grad-coral-yellow text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 mb-3" style="--stagger:340ms">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+                    <span>ฉลองให้ทีมกันเลย!</span>
+                </button>
+
+                <button onclick="goToSlide(0)" class="stagger-item squash-btn w-full py-3 rounded-full bg-white text-slate-700 font-bold text-sm shadow-sm border border-slate-100 transition flex items-center justify-center gap-2" style="--stagger:420ms">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>ดูอีกครั้งตั้งแต่ต้น</span>
+                </button>
+
+                <div class="stagger-item text-[10px] text-slate-400 mt-5" style="--stagger:480ms">
+                    Copyrights 2026 SEE KNOW HOW Co., Ltd. All rights reserved.
+                </div>
+            </section>
+        </main>
+
+        <!-- BOTTOM FLOATING NAVIGATION BAR -->
+        <div class="absolute bottom-3 inset-x-3 z-30">
+            <div class="bg-white/95 backdrop-blur-md rounded-full px-2.5 py-2 shadow-xl border border-white flex items-center justify-between gap-1.5">
+                <!-- Prev -->
+                <button onclick="prevSlide()" class="squash-btn w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 transition shrink-0" aria-label="Previous Slide">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <!-- Music Toggle -->
+                <button id="musicBtn" onclick="toggleMusic()" class="music-off btn-shimmer squash-btn px-3 py-2 rounded-full grad-coral-yellow text-white font-bold text-[11px] flex items-center gap-1.5 shadow-sm transition shrink-0">
+                    <span class="flex items-end gap-[2px] h-2.5">
+                        <span class="eq-dot"></span>
+                        <span class="eq-dot"></span>
+                        <span class="eq-dot"></span>
+                    </span>
+                    <span id="musicLabel">เปิดเพลง</span>
+                </button>
+
+                <!-- Clap / Confetti + Floating Hearts -->
+                <button id="clapBtn" onclick="clapBurst(event)" class="squash-btn px-3 py-2 rounded-full bg-rose-50 text-rose-500 font-bold text-[11px] flex items-center gap-1 transition shrink-0 border border-rose-100">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <span>ปรบมือ</span>
+                </button>
+
+                <!-- All Slides Grid -->
+                <button onclick="openOverview()" class="squash-btn px-3 py-2 rounded-full bg-white text-slate-700 font-bold text-[11px] border border-slate-200 transition shrink-0">
+                    ทั้งหมด
+                </button>
+
+                <!-- Next -->
+                <button onclick="nextSlide()" class="squash-btn w-9 h-9 rounded-full bg-slate-900 flex items-center justify-center text-white transition shrink-0" aria-label="Next Slide">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- OVERVIEW MODAL -->
+        <div id="overviewModal" class="absolute inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm items-end justify-center p-3" onclick="if(event.target===this) closeOverview()">
+            <div class="bg-white rounded-3xl w-full p-4 shadow-2xl max-h-[80%] overflow-y-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-extrabold text-sm text-slate-800">เลือกหน้าที่ต้องการ (11 หน้า)</h3>
+                    <button onclick="closeOverview()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div id="overviewGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA ====================
+        const slideTitles = [
+            '1. หน้าปก 2026', '2. ภาพรวมความสำเร็จ', '3. COM7 vs DB7 vs TFF',
+            '4. กราฟรายได้ 12 เดือน', '5. วิชาทำรายได้สูงสุด', '6. Top 10 รายจ่ายสูงสุด',
+            '7. Top 10 คนเข้าเรียน', '8. Top 20 Trainer รุ่นอบรม', '9. Trainer หลากหลายสุด',
+            '10. สุดยอดรางวัลแห่งปี', '11. ขอบคุณปี 2569'
+        ];
+
+        const months = [
+            { m: 'ม.ค.', full: 'ม.ค. 2569', a: 29.83, e: 34.32 },
+            { m: 'ก.พ.', full: 'ก.พ. 2569', a: 39.20, e: 34.60 },
+            { m: 'มี.ค.', full: 'มี.ค. 2569', a: 50.46, e: 47.94 },
+            { m: 'เม.ย.', full: 'เม.ย. 2569', a: 29.34, e: 29.54 },
+            { m: 'พ.ค.', full: 'พ.ค. 2569', a: 56.70, e: 50.64 },
+            { m: 'มิ.ย.', full: 'มิ.ย. 2569', a: 45.11, e: 45.67 },
+            { m: 'ก.ค.', full: 'ก.ค. 2569', a: 29.49, e: 47.27 },
+            { m: 'ส.ค.', full: 'ส.ค. 2569 (เดือนพีคสุด!)', a: 70.08, e: 30.44, peak: true },
+            { m: 'ก.ย.', full: 'ก.ย. 2569', a: 34.16, e: 42.57 },
+            { m: 'ต.ค.', full: 'ต.ค. 2569', a: 59.65, e: 44.72 },
+            { m: 'พ.ย.', full: 'พ.ย. 2569', a: 65.55, e: 36.72 },
+            { m: 'ธ.ค.', full: 'ธ.ค. 2569', a: 36.01, e: 15.93 },
+        ];
+
+        const courseRev = [
+            { name: 'AT', rev: '128,717,500', cost: '0', net: '51,487,000' },
+            { name: 'MT', rev: '100,518,100', cost: '0', net: '40,207,240' },
+            { name: 'Regional Manager Dev. (BMT)', rev: '55,710,900', cost: '177,755', net: '22,106,605' },
+            { name: 'New Staff Multi', rev: '44,910,000', cost: '0', net: '17,964,000' },
+            { name: 'NPI', rev: '27,856,800', cost: '0', net: '11,142,720' },
+            { name: 'New Staff Apple', rev: '24,900,100', cost: '72,470', net: '9,887,570' },
+            { name: 'Regional Product Training (RPT)', rev: '21,916,700', cost: '0', net: '8,766,680' },
+            { name: 'DB7(MT-AT)', rev: '17,756,200', cost: '1,022,650', net: '6,079,830' },
+            { name: 'Mac Demo (ชลบุรี กทม)', rev: '16,302,400', cost: '0', net: '6,520,960' },
+            { name: 'L&D (Jan-Dec)', rev: '15,043,600', cost: '0', net: '6,017,440' },
+            { name: 'ทวิภาคี', rev: '12,666,500', cost: '0', net: '5,066,600' },
+            { name: 'BM-APPLE', rev: '10,832,400', cost: '0', net: '4,332,960' },
+            { name: 'DB7 Special Training', rev: '10,807,900', cost: '0', net: '4,323,160' },
+            { name: 'ES', rev: '8,459,300', cost: '0', net: '3,383,720' },
+            { name: 'Mac Demo (เชียงใหม่)', rev: '8,109,200', cost: '0', net: '3,243,680' },
+        ];
+
+        const topCosts = [
+            { name: 'DB7 (MT-AT)', cost: 1022650 },
+            { name: 'Regional Manager Dev. (BMT)', cost: 177755 },
+            { name: 'New Staff Apple', cost: 72470 },
+            { name: 'Regional Product Training (RPT)', cost: 65000 },
+            { name: 'BM-Apple', cost: 58200 },
+            { name: 'ทวิภาคี', cost: 49500 },
+            { name: 'New Staff Multi', cost: 42000 },
+            { name: 'NPI', cost: 36500 },
+            { name: 'L&D (Jan-Dec)', cost: 28000 },
+            { name: 'ES', cost: 21500 },
+        ];
+
+        const topRegs = [
+            { name: 'AT', reg: '14,897', pass: '9,859', rate: '66.2%' },
+            { name: 'MT', reg: '9,410', pass: '5,587', rate: '59.4%' },
+            { name: 'BMT', reg: '2,625', pass: '2,370', rate: '90.3%' },
+            { name: 'NPI', reg: '1,560', pass: '1,450', rate: '92.9%' },
+            { name: 'New Staff (Multi)', reg: '855', pass: '702', rate: '82.1%' },
+            { name: 'ทวิภาคี', reg: '775', pass: '683', rate: '88.1%' },
+            { name: 'RPT', reg: '733', pass: '641', rate: '87.4%' },
+            { name: 'New Staff (Apple)', reg: '690', pass: '612', rate: '88.7%' },
+            { name: 'Mac Demo', reg: '540', pass: '495', rate: '91.7%' },
+            { name: 'ES', reg: '420', pass: '388', rate: '92.4%' },
+        ];
+
+        const trainerBatch = [
+            { n: 'ชัยณรงค์ งอกงาม', v: '124 ครั้ง' },
+            { n: 'ธนวัฒน์ บุญธนาพิบูลย์', v: '112 ครั้ง' },
+            { n: 'วิโรจน์ อินทรักษา', v: '107 ครั้ง' },
+            { n: 'อติพล วรนิตย์', v: '98 ครั้ง' },
+            { n: 'รุ่งวรินทร์ กิตติจริยะรักษ์', v: '95 ครั้ง' },
+            { n: 'ฌาน ศรีสัจจัง', v: '75 ครั้ง' },
+            { n: 'นลินี ขนงสุวรรณ', v: '70 ครั้ง' },
+            { n: 'อชิรญา ผาสุพัท', v: '47 ครั้ง' },
+            { n: 'นงนุช ศรีเสาวงค์', v: '45 ครั้ง' },
+            { n: 'กฤษฎา สาดศรี', v: '41 ครั้ง' },
+            { n: 'อนวัช สาระจิตต์', v: '40 ครั้ง' },
+            { n: 'กฤษณา ผดุงกิจไพศาล', v: '38 ครั้ง' },
+            { n: 'สุพัฒน์ สงวนศักดิ์', v: '36 ครั้ง' },
+            { n: 'ชลณัฏฐ์ สตารัตน์', v: '34 ครั้ง' },
+            { n: 'วรวิทย์ วิทยปิยานนท์', v: '34 ครั้ง' },
+            { n: 'รัฐศักดิ์ แสงทอง', v: '34 ครั้ง' },
+            { n: 'วิศรุต วาสะศิริ', v: '33 ครั้ง' },
+            { n: 'จีระศักดิ์ ชาวแพร่', v: '30 ครั้ง' },
+            { n: 'มารุต ร่มพุทธศาสนา', v: '29 ครั้ง' },
+            { n: 'ศุภกร ถาวรวิสุทธิ์', v: '29 ครั้ง' },
+        ];
+
+        const trainerImpact = [
+            { n: 'ชัยณรงค์ งอกงาม', v: '8 กลุ่มวิชา' },
+            { n: 'อชิรญา ผาสุพัท', v: '8 กลุ่มวิชา' },
+            { n: 'ฌาน ศรีสัจจัง', v: '8 กลุ่มวิชา' },
+            { n: 'วิโรจน์ อินทรักษา', v: '7 กลุ่มวิชา' },
+            { n: 'ธนวัฒน์ บุญธนาพิบูลย์', v: '7 กลุ่มวิชา' },
+            { n: 'นลินี ขนงสุวรรณ', v: '7 กลุ่มวิชา' },
+            { n: 'อติพล วรนิตย์', v: '7 กลุ่มวิชา' },
+            { n: 'อนวัช สาระจิตต์', v: '7 กลุ่มวิชา' },
+            { n: 'กฤษณา ผดุงกิจไพศาล', v: '7 กลุ่มวิชา' },
+            { n: 'กฤษฎา สาดศรี', v: '7 กลุ่มวิชา' },
+            { n: 'รุ่งวรินทร์ กิตติจริยะรักษ์', v: '6 กลุ่มวิชา' },
+            { n: 'นงนุช ศรีเสาวงค์', v: '6 กลุ่มวิชา' },
+            { n: 'สุพัฒน์ สงวนศักดิ์', v: '5 กลุ่มวิชา' },
+            { n: 'ชลณัฏฐ์ สตารัตน์', v: '5 กลุ่มวิชา' },
+            { n: 'วรวิทย์ วิทยปิยานนท์', v: '5 กลุ่มวิชา' },
+            { n: 'รัฐศักดิ์ แสงทอง', v: '5 กลุ่มวิชา' },
+            { n: 'วิศรุต วาสะศิริ', v: '4 กลุ่มวิชา' },
+            { n: 'จีระศักดิ์ ชาวแพร่', v: '4 กลุ่มวิชา' },
+            { n: 'มารุต ร่มพุทธศาสนา', v: '4 กลุ่มวิชา' },
+            { n: 'ศุภกร ถาวรวิสุทธิ์', v: '4 กลุ่มวิชา' },
+        ];
+
+        // ==================== NAVIGATION ====================
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
+
+        function buildProgress() {
+            const p = document.getElementById('progressBar');
+            p.innerHTML = Array.from({ length: 11 }, (_, i) =>
+                `<div class="flex-1 h-1 rounded-full bg-white/70 overflow-hidden"><div id="pb-${i}" class="h-full rounded-full grad-coral-yellow transition-all duration-300" style="width:${i===0?'100%':'0%'}"></div></div>`
+            ).join('');
+        }
+
+        function goToSlide(idx) {
+            if (idx < 0 || idx >= slides.length) return;
+            const dir = idx >= current ? 'enter-right' : 'enter-left';
+            slides[current].classList.remove('active', 'enter-right', 'enter-left');
+            slides[current].querySelectorAll('.anim-bar, .chart-bar-fill').forEach(el => el.classList.remove('bar-ready'));
+            current = idx;
+            void slides[current].offsetWidth; // trigger reflow for smooth replay
+            slides[current].classList.add('active', dir);
+            slides[current].scrollTop = 0;
+            document.getElementById('slideBadge').textContent = `${current + 1} / 11`;
+            for (let i = 0; i < 11; i++) {
+                document.getElementById(`pb-${i}`).style.width = i <= current ? '100%' : '0%';
+            }
+            animateCountersInSlide(slides[current]);
+            triggerBarsInSlide(slides[current]);
+            if (current === 10) setTimeout(megaCelebrate, 350);
+            closeOverview();
+        }
+        function triggerBarsInSlide(slideEl) {
+            setTimeout(() => {
+                slideEl.querySelectorAll('.anim-bar, .chart-bar-fill').forEach(el => el.classList.add('bar-ready'));
+            }, 60);
+        }
+        function nextSlide() { if (current < slides.length - 1) goToSlide(current + 1); }
+        function prevSlide() { if (current > 0) goToSlide(current - 1); }
+
+        function openOverview() {
+            const modal = document.getElementById('overviewModal');
+            const grid = document.getElementById('overviewGrid');
+            grid.innerHTML = slideTitles.map((title, i) => `
+                <button onclick="goToSlide(${i})" class="text-left p-2.5 rounded-2xl text-xs font-bold transition border ${i === current ? 'bg-rose-50 border-rose-300 text-rose-600' : 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-slate-100'}">
+                    ${title}
+                </button>
+            `).join('');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeOverview() {
+            const modal = document.getElementById('overviewModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== FLOATING BACKGROUND PARTICLES ====================
+        function spawnBgParticles() {
+            const container = document.getElementById('bgParticles');
+            const items = [
+                { t: 'circle', c: '#fda4af', s: 14, l: '8%', tp: '14%', d: '7s', dl: '0s' },
+                { t: 'star', c: '#fcd34d', s: 16, l: '86%', tp: '12%', d: '6s', dl: '0.8s' },
+                { t: 'circle', c: '#5eead4', s: 10, l: '14%', tp: '48%', d: '8s', dl: '1.2s' },
+                { t: 'star', c: '#c4b5fd', s: 15, l: '88%', tp: '42%', d: '7.5s', dl: '0.4s' },
+                { t: 'circle', c: '#fdba74', s: 12, l: '78%', tp: '72%', d: '6.8s', dl: '1.5s' },
+                { t: 'star', c: '#f9a8d4', s: 14, l: '12%', tp: '78%', d: '8.2s', dl: '0.6s' },
+            ];
+            container.innerHTML = items.map(it => {
+                const svg = it.t === 'star'
+                    ? `<svg width="${it.s}" height="${it.s}" viewBox="0 0 24 24" fill="${it.c}"><path d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 7L12 17.6 5.8 21 7 14 2 9.2l7.1-1L12 2z"/></svg>`
+                    : `<div style="width:${it.s}px;height:${it.s}px;border-radius:99px;background:${it.c};"></div>`;
+                return `<div class="particle" style="left:${it.l};top:${it.tp};--dur:${it.d};--del:${it.dl};">${svg}</div>`;
+            }).join('');
+        }
+
+        // ==================== ANIMATED NUMBER COUNTERS ====================
+        function animateCountersInSlide(slideEl) {
+            slideEl.querySelectorAll('.count-up').forEach(el => {
+                const target = parseFloat(el.dataset.target);
+                const decimals = parseInt(el.dataset.decimals || '0', 10);
+                const duration = 900;
+                const start = performance.now();
+                function step(now) {
+                    const p = Math.min((now - start) / duration, 1);
+                    const ease = 1 - Math.pow(1 - p, 3);
+                    const val = target * ease;
+                    el.textContent = decimals > 0
+                        ? val.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+                        : Math.round(val).toLocaleString();
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }
+
+        // ==================== RENDER DYNAMIC SECTIONS ====================
+        function renderBars() {
+            const c = document.getElementById('barsContainer');
+            c.innerHTML = months.map((d, i) => {
+                const h = Math.round((d.a / 70.08) * 100);
+                const bg = d.peak
+                    ? 'linear-gradient(180deg, #ffd43b 0%, #ff6b81 100%)'
+                    : 'linear-gradient(180deg, #a78bfa 0%, #2dd4bf 100%)';
+                return `
+                    <button onclick="selectMonth(${i}, this)" class="flex-1 flex flex-col items-center h-full justify-end group">
+                        <span class="text-[8px] font-bold mb-1 ${d.peak?'text-rose-500':'text-slate-500'}"><span class="count-up" data-target="${Math.round(d.a)}" data-decimals="0">${Math.round(d.a)}</span></span>
+                        <div class="chart-bar-fill w-full max-w-[20px] rounded-t-lg" style="height:${h}%; background:${bg}; --bar-delay:${i * 55}ms;"></div>
+                        <span class="text-[9px] mt-1 font-semibold ${d.peak?'text-rose-500':'text-slate-500'}">${d.m}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+        function selectMonth(i, btnEl) {
+            const d = months[i];
+            if (btnEl) {
+                const bar = btnEl.querySelector('.chart-bar-fill');
+                if (bar) {
+                    bar.classList.remove('jelly-tap');
+                    void bar.offsetWidth;
+                    bar.classList.add('jelly-tap');
+                }
+            }
+            const card = document.getElementById('monthDetailCard');
+            card.classList.remove('card-pulse');
+            void card.offsetWidth;
+            card.classList.add('card-pulse');
+            document.getElementById('mdTitle').textContent = d.full;
+            document.getElementById('mdActual').innerHTML = `<span class="count-up" data-target="${d.a.toFixed(2)}" data-decimals="2">${d.a.toFixed(2)}</span>M`;
+            document.getElementById('mdExpect').innerHTML = `<span class="count-up" data-target="${d.e.toFixed(2)}" data-decimals="2">${d.e.toFixed(2)}</span>M`;
+            document.getElementById('mdPct').innerHTML = `<span class="count-up" data-target="${((d.a / d.e) * 100).toFixed(1)}" data-decimals="1">${((d.a / d.e) * 100).toFixed(1)}</span>%`;
+            animateCountersInSlide(card);
+        }
+
+        function renderCourses() {
+            document.getElementById('courseRevenueList').innerHTML = courseRev.map((c, i) => {
+                const badge = i===0 ? 'bg-amber-400 text-white' : i===1 ? 'bg-orange-400 text-white' : i===2 ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-600';
+                const revNum = parseFloat(c.rev.replace(/,/g, ''));
+                const netNum = parseFloat(c.net.replace(/,/g, ''));
+                return `
+                    <div class="stagger-item card-white px-3.5 py-2.5 flex items-center gap-3" style="--stagger:${Math.min(i * 45, 500)}ms">
+                        <div class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${badge}">${i+1}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-xs text-slate-800 truncate">${c.name}</div>
+                            <div class="text-[10px] text-slate-400">Cost ${c.cost}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="font-extrabold text-xs text-rose-500"><span class="count-up" data-target="${revNum}" data-decimals="0">${c.rev}</span> ฿</div>
+                            <div class="text-[10px] font-bold text-teal-600">Net <span class="count-up" data-target="${netNum}" data-decimals="0">${c.net}</span></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const maxC = topCosts[0].cost;
+            document.getElementById('topCostList').innerHTML = topCosts.map((c, i) => `
+                <div class="stagger-item card-white p-3" style="--stagger:${i * 55}ms">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-6 h-6 rounded-full bg-rose-400 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${i+1}</div>
+                            <span class="font-bold text-xs text-slate-800 truncate">${c.name}</span>
+                        </div>
+                        <span class="font-extrabold text-xs text-rose-500 shrink-0"><span class="count-up" data-target="${c.cost}" data-decimals="0">${c.cost.toLocaleString()}</span> ฿</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-rose-50 overflow-hidden">
+                        <div class="anim-bar h-full rounded-full grad-coral-yellow" style="--target-w:${Math.max((c.cost/maxC)*100, 8)}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('topRegList').innerHTML = topRegs.map((c, i) => {
+                const regNum = parseFloat(c.reg.replace(/,/g, ''));
+                const passNum = parseFloat(c.pass.replace(/,/g, ''));
+                const rateNum = parseFloat(c.rate.replace('%', ''));
+                return `
+                <div class="stagger-item card-white p-3" style="--stagger:${i * 55}ms">
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-6 h-6 rounded-full bg-teal-400 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${i+1}</div>
+                            <span class="font-bold text-xs text-slate-800">${c.name}</span>
+                        </div>
+                        <span class="font-extrabold text-xs text-teal-600"><span class="count-up" data-target="${regNum}" data-decimals="0">${c.reg}</span> คน</span>
+                    </div>
+                    <div class="flex justify-between text-[10px] pl-8">
+                        <span class="text-slate-500">สอบผ่าน <strong class="text-slate-700"><span class="count-up" data-target="${passNum}" data-decimals="0">${c.pass}</span> คน</strong></span>
+                        <span class="text-slate-500">อัตราผ่าน <strong class="text-rose-500"><span class="count-up" data-target="${rateNum}" data-decimals="1">${c.rate.replace('%','')}</span>%</strong></span>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+        function selectMonth(i, btnEl) {
+            const d = months[i];
+            if (btnEl) {
+                const bar = btnEl.querySelector('.chart-bar-fill');
+                if (bar) {
+                    bar.classList.remove('jelly-tap');
+                    void bar.offsetWidth;
+                    bar.classList.add('jelly-tap');
+                }
+            }
+            const card = document.getElementById('monthDetailCard');
+            card.classList.remove('card-pulse');
+            void card.offsetWidth;
+            card.classList.add('card-pulse');
+            document.getElementById('mdTitle').textContent = d.full;
+            document.getElementById('mdActual').textContent = d.a.toFixed(2) + 'M';
+            document.getElementById('mdExpect').textContent = d.e.toFixed(2) + 'M';
+            document.getElementById('mdPct').textContent = ((d.a / d.e) * 100).toFixed(1) + '%';
+        }
+
+        function renderCourses() {
+            document.getElementById('courseRevenueList').innerHTML = courseRev.map((c, i) => {
+                const badge = i===0 ? 'bg-amber-400 text-white' : i===1 ? 'bg-orange-400 text-white' : i===2 ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-600';
+                return `
+                    <div class="stagger-item card-white px-3.5 py-2.5 flex items-center gap-3" style="--stagger:${Math.min(i * 45, 500)}ms">
+                        <div class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${badge}">${i+1}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-xs text-slate-800 truncate">${c.name}</div>
+                            <div class="text-[10px] text-slate-400">Cost ${c.cost}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="font-extrabold text-xs text-rose-500">${c.rev} ฿</div>
+                            <div class="text-[10px] font-bold text-teal-600">Net ${c.net}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const maxC = topCosts[0].cost;
+            document.getElementById('topCostList').innerHTML = topCosts.map((c, i) => `
+                <div class="stagger-item card-white p-3" style="--stagger:${i * 55}ms">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-6 h-6 rounded-full bg-rose-400 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${i+1}</div>
+                            <span class="font-bold text-xs text-slate-800 truncate">${c.name}</span>
+                        </div>
+                        <span class="font-extrabold text-xs text-rose-500 shrink-0">${c.cost.toLocaleString()} ฿</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-rose-50 overflow-hidden">
+                        <div class="anim-bar h-full rounded-full grad-coral-yellow" style="--target-w:${Math.max((c.cost/maxC)*100, 8)}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('topRegList').innerHTML = topRegs.map((c, i) => `
+                <div class="stagger-item card-white p-3" style="--stagger:${i * 55}ms">
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-6 h-6 rounded-full bg-teal-400 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${i+1}</div>
+                            <span class="font-bold text-xs text-slate-800">${c.name}</span>
+                        </div>
+                        <span class="font-extrabold text-xs text-teal-600">${c.reg} คน</span>
+                    </div>
+                    <div class="flex justify-between text-[10px] pl-8">
+                        <span class="text-slate-500">สอบผ่าน <strong class="text-slate-700">${c.pass} คน</strong></span>
+                        <span class="text-slate-500">อัตราผ่าน <strong class="text-rose-500">${c.rate}</strong></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPodiumAndList(data, podiumId, listId, circleClass, valColor) {
+            const p = document.getElementById(podiumId);
+            const crown = `<svg class="crown-wiggle w-5 h-5 text-amber-400 mx-auto mb-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+            p.innerHTML = `
+                <div class="podium-2 card-white p-2.5 text-center border border-slate-200 h-[108px] flex flex-col justify-center">
+                    <div class="w-6 h-6 rounded-full bg-slate-300 text-slate-700 font-extrabold text-[11px] flex items-center justify-center mx-auto mb-1">2</div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-tight line-clamp-1">${data[1].n.split(' ')[0]}</div>
+                    <div class="text-[11px] font-extrabold text-teal-600 mt-0.5">${data[1].v}</div>
+                </div>
+                <div class="podium-1 rounded-2xl p-2.5 text-center border-2 border-amber-300 h-[126px] flex flex-col justify-center shadow-md" style="background:linear-gradient(180deg,#fef9c3 0%,#ffffff 100%);">
+                    ${crown}
+                    <div class="w-7 h-7 rounded-full bg-amber-400 text-white font-extrabold text-xs flex items-center justify-center mx-auto mb-1">1</div>
+                    <div class="text-[11px] font-bold text-slate-800 leading-tight line-clamp-1">${data[0].n.split(' ')[0]}</div>
+                    <div class="text-xs font-extrabold text-rose-500 mt-0.5">${data[0].v}</div>
+                </div>
+                <div class="podium-3 card-white p-2.5 text-center border border-amber-200 h-[104px] flex flex-col justify-center">
+                    <div class="w-6 h-6 rounded-full bg-amber-300 text-amber-900 font-extrabold text-[11px] flex items-center justify-center mx-auto mb-1">3</div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-tight line-clamp-1">${data[2].n.split(' ')[0]}</div>
+                    <div class="text-[11px] font-extrabold text-purple-600 mt-0.5">${data[2].v}</div>
+                </div>
+            `;
+
+            document.getElementById(listId).innerHTML = data.slice(3).map((t, i) => `
+                <div class="stagger-item card-white px-3 py-2 flex items-center justify-between gap-2 text-xs" style="--stagger:${Math.min(i * 35 + 250, 750)}ms">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-6 h-6 rounded-full font-bold text-[10px] flex items-center justify-center shrink-0 ${circleClass}">${i+4}</div>
+                        <span class="font-semibold text-slate-700 truncate">${t.n}</span>
+                    </div>
+                    <span class="font-extrabold shrink-0 ${valColor}">${t.v}</span>
+                </div>
+            `).join('');
+        }
+
+        // ==================== PURE JS CONFETTI & FLOATING HEARTS ====================
+        const cCanvas = document.getElementById('confettiCanvas');
+        const cCtx = cCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeConfetti() {
+            const f = document.getElementById('storyFrame');
+            cCanvas.width = f.clientWidth;
+            cCanvas.height = f.clientHeight;
+        }
+        function celebrate() {
+            playClapSound();
+            const colors = ['#ff6b81', '#fbbf24', '#2dd4bf', '#a78bfa', '#60a5fa'];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: cCanvas.width / 2,
+                    y: cCanvas.height * 0.55,
+                    vx: (Math.random() - 0.5) * 11,
+                    vy: -Math.random() * 12 - 3,
+                    s: Math.random() * 6 + 4,
+                    c: colors[Math.floor(Math.random() * colors.length)],
+                    a: 1,
+                    r: Math.random() * 360
+                });
+            }
+            if (particles.length <= 65) animateConfetti();
+        }
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35;
+                p.r += 6;
+                p.a -= 0.012;
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(p.a, 0);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.r * Math.PI) / 180);
+                cCtx.fillStyle = p.c;
+                cCtx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+                cCtx.restore();
+                if (p.a <= 0 || p.y > cCanvas.height + 20) particles.splice(i, 1);
+            });
+            if (particles.length > 0) requestAnimationFrame(animateConfetti);
+            else cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        }
+        function megaCelebrate() {
+            celebrate();
+            setTimeout(celebrate, 320);
+            setTimeout(celebrate, 680);
+        }
+        function clapBurst(e) {
+            celebrate();
+            const frame = document.getElementById('storyFrame');
+            const rect = e.currentTarget.getBoundingClientRect();
+            const fRect = frame.getBoundingClientRect();
+            const startX = rect.left - fRect.left + rect.width / 2;
+            const startY = rect.top - fRect.top;
+            const colors = ['#ff6b81', '#fbbf24', '#2dd4bf', '#c084fc'];
+            for (let i = 0; i < 8; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-burst';
+                el.style.left = startX + 'px';
+                el.style.top = startY + 'px';
+                el.style.setProperty('--bx', (Math.random() - 0.5) * 110 + 'px');
+                el.style.setProperty('--by', -(Math.random() * 110 + 60) + 'px');
+                el.style.setProperty('--br', (Math.random() - 0.5) * 50 + 'deg');
+                const col = colors[i % colors.length];
+                el.innerHTML = i % 2 === 0
+                    ? `<svg width="16" height="16" viewBox="0 0 20 20" fill="${col}"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>`
+                    : `<svg width="16" height="16" viewBox="0 0 20 20" fill="${col}"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+                frame.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
+            }
+        }
+        function playClapSound() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
+                g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+                osc.connect(g); g.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+            } catch (e) {}
+        }
+
+        // ==================== WEB AUDIO MUSIC BOX ====================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimer = null;
+        let noteIdx = 0;
+        const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33];
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function playNextNote() {
+            if (!isMusicPlaying || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(melody[noteIdx % melody.length], audioCtx.currentTime);
+            g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.48);
+            noteIdx++;
+            musicTimer = setTimeout(playNextNote, 360);
+        }
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            const label = document.getElementById('musicLabel');
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                clearTimeout(musicTimer);
+                btn.classList.add('music-off');
+                label.textContent = 'เปิดเพลง';
+            } else {
+                initAudio();
+                isMusicPlaying = true;
+                btn.classList.remove('music-off');
+                label.textContent = 'ปิดเพลง';
+                playNextNote();
+            }
+        }
+
+        // ==================== INIT ====================
+        window.onload = function () {
+            spawnBgParticles();
+            buildProgress();
+            renderBars();
+            renderCourses();
+            renderPodiumAndList(trainerBatch, 'trainerBatchPodium', 'trainerBatchList', 'bg-amber-100 text-amber-700', 'text-slate-800');
+            renderPodiumAndList(trainerImpact, 'trainerImpactPodium', 'trainerImpactList', 'bg-purple-100 text-purple-700', 'text-purple-600');
+            resizeConfetti();
+            animateCountersInSlide(slides[0]);
+            triggerBarsInSlide(slides[0]);
+            window.addEventListener('resize', resizeConfetti);
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+        };
+    </script>
+</body>
+</html>
